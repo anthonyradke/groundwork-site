@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groundwork</title>
+<meta name="description" content="Groundwork is a personal research project for understanding a Colorado home, from the land under it to the cost of owning it.">
+<meta property="og:title" content="Groundwork">
+<meta property="og:description" content="A personal research project for understanding a Colorado home before buying it.">
+<meta name="theme-color" content="#F3F3F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070606" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root {
+  --bg: #F3F3F3; --fg: #1C1C1E; --muted: #6C6C70; --line: rgba(60, 60, 67, .14);
+  --card: rgba(255, 255, 255, .72); --card-edge: rgba(255, 255, 255, .9);
+  --accent: #5856D6; --accent-soft: rgba(88, 86, 214, .1); --gold: #E7A21A;
+  --sun-path: rgba(231, 162, 26, .55);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 32px -12px rgba(0, 0, 0, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #070606; --fg: #F2F2F7; --muted: #98989F; --line: rgba(235, 235, 245, .12);
+    --card: rgba(28, 28, 30, .72); --card-edge: rgba(255, 255, 255, .06);
+    --accent: #7D7AFF; --accent-soft: rgba(125, 122, 255, .14);
+    --sun-path: rgba(245, 184, 61, .45);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px -16px rgba(0, 0, 0, .6);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 19px; letter-spacing: -.01em;
+  color: inherit; text-decoration: none; }
+.brand img { width: 34px; height: auto; }
+.pill { font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 5px 12px; border-radius: 99px; }
+
+.hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: center; padding: 40px 0 24px; }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .02em; margin: 0 0 14px; }
+h1 { font: 700 clamp(40px, 5.6vw, 64px)/1.04 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  letter-spacing: -.035em; margin: 0 0 22px; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 19px; color: var(--muted); max-width: 30em; margin: 0; }
+.art { position: relative; }
+.art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .12)); }
+.art::before { content: ""; position: absolute; inset: 8% 4% 2% 10%; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-soft), transparent); filter: blur(20px); z-index: -1; }
+
+section { padding: 56px 0; }
+h2 { font-size: 28px; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 32px; max-width: 38em; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--card-edge); border-radius: 22px; padding: 22px;
+  box-shadow: var(--shadow); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); }
+.card h3 { font-size: 17px; margin: 14px 0 6px; letter-spacing: -.01em; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); }
+.icon svg { width: 22px; height: 22px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+.step { padding: 4px 0 0; border-top: 1px solid var(--line); }
+.step::before { counter-increment: s; content: "0" counter(s); display: block; font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--accent); margin: 18px 0 10px; letter-spacing: .06em; }
+.step h3 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.01em; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.note { display: flex; gap: 16px; align-items: flex-start; }
+.note .card { flex: 1; display: flex; gap: 16px; align-items: center; }
+.note p { margin: 0; color: var(--muted); }
+.note strong { color: var(--fg); font-weight: 600; }
+footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between;
+  border-top: 1px solid var(--line); margin-top: 24px; gap: 16px; flex-wrap: wrap; }
+footer a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+footer a:hover { color: var(--accent); border-color: currentColor; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 8px; }
+  .art { order: -1; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .grid, .steps { grid-template-columns: 1fr; }
+  section { padding: 40px 0; }
+  .lede { font-size: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="mark.svg" alt="">Groundwork</a>
+    <span class="pill">Personal project</span>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow rise">Colorado homes, understood</p>
+      <h1 class="rise d1">Know the ground before you buy the <em>house</em>.</h1>
+      <p class="lede rise d2">Groundwork is a research project for understanding a home before buying it: the land under
+        it, what it will really cost, and the neighborhood around it. It brings what's on public record into one
+        guided report, with a small 3D model of the block.</p>
+    </div>
+    <div class="art rise d1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="149 37 790 613" role="img" aria-label="An illustrated toy model of a city block, one house outlined in gold, the sun's path above"><path d="M160.8,100.3 Q543.6,25.3 926.4,168.3" fill="none" stroke="var(--sun-path)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="405.8" cy="74.6" r="26" fill="#F5B83D" opacity="0.18"/><circle cx="405.8" cy="74.6" r="13" fill="#F5B83D"/><polygon points="882.2,408.0 587.8,578.0 587.8,584.1 882.2,414.1" fill="#5E8A5F"/><polygon points="175.6,340.0 587.8,578.0 587.8,584.1 175.6,346.1" fill="#4F7752"/><polygon points="882.2,414.1 587.8,584.1 587.8,596.7 882.2,426.7" fill="#8FB08A"/><polygon points="175.6,346.1 587.8,584.1 587.8,596.7 175.6,358.7" fill="#7E9E79"/><polygon points="882.2,426.7 587.8,596.7 587.8,610.3 882.2,440.3" fill="#C9D8B6"/><polygon points="175.6,358.7 587.8,596.7 587.8,610.3 175.6,372.3" fill="#B7C7A3"/><polygon points="882.2,440.3 587.8,610.3 587.8,622.2 882.2,452.2" fill="#96A192"/><polygon points="175.6,372.3 587.8,610.3 587.8,622.2 175.6,384.2" fill="#879383"/><polygon points="882.2,452.2 587.8,622.2 587.8,637.5 882.2,467.5" fill="#7E967C"/><polygon points="175.6,384.2 587.8,622.2 587.8,637.5 175.6,399.5" fill="#6F876D"/><polygon points="470.0,170.0 882.2,408.0 587.8,578.0 175.6,340.0" fill="#A9C49A"/><polygon points="340.4,244.8 752.7,482.8 717.3,503.2 305.1,265.2" fill="#D9D6CF"/><polygon points="746.8,329.8 782.1,350.2 487.7,520.2 452.3,499.8" fill="#D9D6CF"/><polygon points="332.5,259.6 345.7,267.2 344.0,268.3 330.7,260.6" fill="#FFFFFF" opacity="0.9"/><polygon points="359.0,274.9 372.2,282.5 370.5,283.6 357.2,275.9" fill="#FFFFFF" opacity="0.9"/><polygon points="385.5,290.2 398.7,297.8 397.0,298.9 383.7,291.2" fill="#FFFFFF" opacity="0.9"/><polygon points="412.0,305.5 425.2,313.1 423.5,314.2 410.2,306.5" fill="#FFFFFF" opacity="0.9"/><polygon points="438.5,320.8 451.7,328.4 450.0,329.5 436.7,321.8" fill="#FFFFFF" opacity="0.9"/><polygon points="465.0,336.1 478.2,343.7 476.5,344.8 463.2,337.1" fill="#FFFFFF" opacity="0.9"/><polygon points="491.5,351.4 504.7,359.0 503.0,360.1 489.7,352.4" fill="#FFFFFF" opacity="0.9"/><polygon points="518.0,366.7 531.2,374.3 529.5,375.4 516.2,367.7" fill="#FFFFFF" opacity="0.9"/><polygon points="544.5,382.0 557.7,389.6 556.0,390.7 542.7,383.0" fill="#FFFFFF" opacity="0.9"/><polygon points="571.0,397.3 584.2,404.9 582.5,406.0 569.2,398.3" fill="#FFFFFF" opacity="0.9"/><polygon points="347.8,240.6 624.6,400.4 617.2,404.6 340.4,244.8" fill="#ECE9E2"/><polygon points="305.1,265.2 581.9,425.0 574.5,429.2 297.7,269.4" fill="#ECE9E2"/><polygon points="658.4,295.8 732.1,338.3 630.5,396.9 556.9,354.4" fill="#F5B83D" fill-opacity="0.28" stroke="#E7A21A" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="512.7" cy="205.9" rx="12.7" ry="6.4" fill="#000" opacity="0.08"/><line x1="507.7" y1="203.9" x2="507.7" y2="171.1" stroke="#6B5A47" stroke-width="2.4"/><circle cx="507.7" cy="171.1" r="14.2" fill="#5E8A5F"/><circle cx="503.4" cy="166.8" r="6.4" fill="#fff" opacity="0.13"/><ellipse cx="489.1" cy="215.1" rx="11.0" ry="5.5" fill="#000" opacity="0.08"/><line x1="484.1" y1="213.1" x2="484.1" y2="182.2" stroke="#6B5A47" stroke-width="2.4"/><circle cx="484.1" cy="182.2" r="12.2" fill="#4F7752"/><circle cx="480.5" cy="178.5" r="5.5" fill="#fff" opacity="0.13"/><ellipse cx="545.9" cy="229.2" rx="13.2" ry="6.6" fill="#000" opacity="0.08"/><line x1="540.9" y1="227.2" x2="540.9" y2="193.8" stroke="#6B5A47" stroke-width="2.4"/><circle cx="540.9" cy="193.8" r="14.7" fill="#4F7752"/><circle cx="536.4" cy="189.3" r="6.6" fill="#fff" opacity="0.13"/><ellipse cx="544.7" cy="237.4" rx="10.1" ry="5.1" fill="#000" opacity="0.08"/><line x1="539.7" y1="235.4" x2="539.7" y2="205.5" stroke="#6B5A47" stroke-width="2.4"/><circle cx="539.7" cy="205.5" r="11.2" fill="#406849"/><circle cx="536.3" cy="202.1" r="5.1" fill="#fff" opacity="0.13"/><polygon points="461.2,246.5 425.8,266.9 425.8,243.1 461.2,222.7" fill="#F1E6D3"/><polygon points="381.7,241.4 425.8,266.9 425.8,243.1 381.7,217.6" fill="#E0D2BA"/><polygon points="389.0,235.7 396.1,239.7 396.1,232.6 389.0,228.5" fill="#5B6B7A" opacity="0.55"/><polygon points="405.2,245.0 412.3,249.1 412.3,241.9 405.2,237.9" fill="#5B6B7A" opacity="0.55"/><polygon points="417.9,195.0 465.0,222.2 445.0,219.5 397.9,192.3" fill="#74747C"/><polygon points="397.9,192.3 445.0,219.5 424.9,245.3 377.8,218.1" fill="#8C8C94"/><polygon points="461.2,222.7 425.8,243.1 443.5,218.6" fill="#F1E6D3"/><ellipse cx="622.4" cy="282.0" rx="12.9" ry="6.5" fill="#000" opacity="0.08"/><line x1="617.4" y1="280.0" x2="617.4" y2="246.9" stroke="#6B5A47" stroke-width="2.4"/><circle cx="617.4" cy="246.9" r="14.4" fill="#406849"/><circle cx="613.1" cy="242.6" r="6.5" fill="#fff" opacity="0.13"/><ellipse cx="666.8" cy="294.2" rx="14.5" ry="7.3" fill="#000" opacity="0.08"/><line x1="661.8" y1="292.2" x2="661.8" y2="257.4" stroke="#6B5A47" stroke-width="2.4"/><circle cx="661.8" cy="257.4" r="16.1" fill="#5E8A5F"/><circle cx="657.0" cy="252.6" r="7.3" fill="#fff" opacity="0.13"/><ellipse cx="354.3" cy="306.3" rx="9.0" ry="4.5" fill="#000" opacity="0.08"/><line x1="349.3" y1="304.3" x2="349.3" y2="275.6" stroke="#6B5A47" stroke-width="2.4"/><circle cx="349.3" cy="275.6" r="10.0" fill="#5E8A5F"/><circle cx="346.3" cy="272.6" r="4.5" fill="#fff" opacity="0.13"/><polygon points="527.4,284.8 489.1,306.9 489.1,285.8 527.4,263.7" fill="#E9DCC8"/><polygon points="445.0,281.4 489.1,306.9 489.1,285.8 445.0,260.3" fill="#D6C6AD"/><polygon points="452.3,276.7 459.4,280.8 459.4,274.5 452.3,270.4" fill="#5B6B7A" opacity="0.55"/><polygon points="468.5,286.1 475.6,290.2 475.6,283.9 468.5,279.8" fill="#5B6B7A" opacity="0.55"/><polygon points="484.1,236.0 531.2,263.2 509.8,261.3 462.6,234.1" fill="#66737A"/><polygon points="462.6,234.1 509.8,261.3 488.3,288.0 441.1,260.8" fill="#7D8A8E"/><polygon points="527.4,263.7 489.1,285.8 508.3,260.4" fill="#E9DCC8"/><ellipse cx="695.9" cy="327.1" rx="11.8" ry="5.9" fill="#000" opacity="0.08"/><line x1="690.9" y1="325.1" x2="690.9" y2="293.3" stroke="#6B5A47" stroke-width="2.4"/><circle cx="690.9" cy="293.3" r="13.2" fill="#406849"/><circle cx="686.9" cy="289.3" r="5.9" fill="#fff" opacity="0.13"/><ellipse cx="705.3" cy="330.5" rx="13.2" ry="6.6" fill="#000" opacity="0.08"/><line x1="700.3" y1="328.5" x2="700.3" y2="295.2" stroke="#6B5A47" stroke-width="2.4"/><circle cx="700.3" cy="295.2" r="14.7" fill="#5E8A5F"/><circle cx="695.9" cy="290.8" r="6.6" fill="#fff" opacity="0.13"/><polygon points="346.3,312.8 308.1,334.9 308.1,311.1 346.3,289.0" fill="#E9DCC8"/><polygon points="263.9,309.4 308.1,334.9 308.1,311.1 263.9,285.6" fill="#D6C6AD"/><polygon points="271.2,303.7 278.3,307.7 278.3,300.6 271.2,296.5" fill="#5B6B7A" opacity="0.55"/><polygon points="287.4,313.0 294.5,317.1 294.5,309.9 287.4,305.9" fill="#5B6B7A" opacity="0.55"/><polygon points="303.0,261.3 350.2,288.5 328.7,286.6 281.6,259.4" fill="#7F7369"/><polygon points="281.6,259.4 328.7,286.6 307.2,313.3 260.1,286.1" fill="#9A8D82"/><polygon points="346.3,289.0 308.1,311.1 327.2,285.8" fill="#E9DCC8"/><ellipse cx="265.2" cy="339.8" rx="11.7" ry="5.8" fill="#000" opacity="0.08"/><line x1="260.2" y1="337.8" x2="260.2" y2="306.1" stroke="#6B5A47" stroke-width="2.4"/><circle cx="260.2" cy="306.1" r="13.0" fill="#5E8A5F"/><circle cx="256.3" cy="302.3" r="5.8" fill="#fff" opacity="0.13"/><ellipse cx="422.0" cy="345.4" rx="8.5" ry="4.3" fill="#000" opacity="0.08"/><line x1="417.0" y1="343.4" x2="417.0" y2="315.2" stroke="#6B5A47" stroke-width="2.4"/><circle cx="417.0" cy="315.2" r="9.5" fill="#4F7752"/><circle cx="414.2" cy="312.4" r="4.3" fill="#fff" opacity="0.13"/><ellipse cx="547.1" cy="347.9" rx="8.5" ry="4.3" fill="#000" opacity="0.08"/><line x1="542.1" y1="345.9" x2="542.1" y2="317.8" stroke="#6B5A47" stroke-width="2.4"/><circle cx="542.1" cy="317.8" r="9.5" fill="#4F7752"/><circle cx="539.3" cy="314.9" r="4.3" fill="#fff" opacity="0.13"/><ellipse cx="275.2" cy="348.1" rx="15.2" ry="7.6" fill="#000" opacity="0.08"/><line x1="270.2" y1="346.1" x2="270.2" y2="310.5" stroke="#6B5A47" stroke-width="2.4"/><circle cx="270.2" cy="310.5" r="16.9" fill="#4F7752"/><circle cx="265.1" cy="305.5" r="7.6" fill="#fff" opacity="0.13"/><polygon points="596.6,324.7 558.3,346.8 558.3,325.7 596.6,303.6" fill="#F4EDE1"/><polygon points="511.2,319.6 558.3,346.8 558.3,325.7 511.2,298.5" fill="#E2D8C8"/><polygon points="518.6,315.0 525.7,319.1 525.7,312.8 518.6,308.7" fill="#5B6B7A" opacity="0.55"/><polygon points="534.8,324.3 541.8,328.4 541.8,322.1 534.8,318.0" fill="#5B6B7A" opacity="0.55"/><polygon points="550.4,274.2 600.4,303.1 578.9,301.2 528.9,272.3" fill="#7F7369"/><polygon points="528.9,272.3 578.9,301.2 557.5,327.9 507.4,299.0" fill="#9A8D82"/><polygon points="596.6,303.6 558.3,325.7 577.5,300.4" fill="#F4EDE1"/><ellipse cx="300.2" cy="368.0" rx="14.1" ry="7.1" fill="#000" opacity="0.08"/><line x1="295.2" y1="366.0" x2="295.2" y2="331.6" stroke="#6B5A47" stroke-width="2.4"/><circle cx="295.2" cy="331.6" r="15.7" fill="#5E8A5F"/><circle cx="290.5" cy="326.9" r="7.1" fill="#fff" opacity="0.13"/><polygon points="412.6,351.0 377.2,371.4 377.2,344.2 412.6,323.8" fill="#F4EDE1"/><polygon points="333.1,345.9 377.2,371.4 377.2,344.2 333.1,318.7" fill="#E2D8C8"/><polygon points="340.4,338.8 347.5,342.9 347.5,334.7 340.4,330.6" fill="#5B6B7A" opacity="0.55"/><polygon points="356.6,348.1 363.7,352.2 363.7,344.0 356.6,340.0" fill="#5B6B7A" opacity="0.55"/><polygon points="369.3,296.1 416.4,323.3 396.4,320.6 349.3,293.4" fill="#74747C"/><polygon points="349.3,293.4 396.4,320.6 376.4,346.5 329.3,319.3" fill="#8C8C94"/><polygon points="412.6,323.8 377.2,344.2 394.9,319.8" fill="#F4EDE1"/><ellipse cx="318.5" cy="374.4" rx="12.5" ry="6.3" fill="#000" opacity="0.08"/><line x1="313.5" y1="372.4" x2="313.5" y2="339.8" stroke="#6B5A47" stroke-width="2.4"/><circle cx="313.5" cy="339.8" r="13.9" fill="#5E8A5F"/><circle cx="309.4" cy="335.6" r="6.3" fill="#fff" opacity="0.13"/><ellipse cx="486.8" cy="382.8" rx="10.0" ry="5.0" fill="#000" opacity="0.08"/><line x1="481.8" y1="380.8" x2="481.8" y2="351.0" stroke="#6B5A47" stroke-width="2.4"/><circle cx="481.8" cy="351.0" r="11.1" fill="#4F7752"/><circle cx="478.4" cy="347.7" r="5.0" fill="#fff" opacity="0.13"/><polygon points="662.9,362.9 627.5,383.3 627.5,362.3 662.9,341.9" fill="#E6D5BD"/><polygon points="580.4,356.1 627.5,383.3 627.5,362.3 580.4,335.1" fill="#D2BFA2"/><polygon points="587.8,351.5 594.8,355.6 594.8,349.3 587.8,345.2" fill="#5B6B7A" opacity="0.55"/><polygon points="604.0,360.9 611.0,365.0 611.0,358.7 604.0,354.6" fill="#5B6B7A" opacity="0.55"/><polygon points="616.6,312.5 666.7,341.4 646.7,338.6 596.6,309.7" fill="#74747C"/><polygon points="596.6,309.7 646.7,338.6 626.6,364.5 576.6,335.6" fill="#8C8C94"/><polygon points="662.9,341.9 627.5,362.3 645.2,337.8" fill="#E6D5BD"/><ellipse cx="611.9" cy="385.4" rx="8.0" ry="4.0" fill="#000" opacity="0.08"/><line x1="606.9" y1="383.4" x2="606.9" y2="355.8" stroke="#6B5A47" stroke-width="2.4"/><circle cx="606.9" cy="355.8" r="8.9" fill="#5E8A5F"/><circle cx="604.3" cy="353.1" r="4.0" fill="#fff" opacity="0.13"/><ellipse cx="801.6" cy="395.9" rx="11.8" ry="5.9" fill="#000" opacity="0.08"/><line x1="796.6" y1="393.9" x2="796.6" y2="362.1" stroke="#6B5A47" stroke-width="2.4"/><circle cx="796.6" cy="362.1" r="13.1" fill="#4F7752"/><circle cx="792.7" cy="358.2" r="5.9" fill="#fff" opacity="0.13"/><ellipse cx="826.3" cy="404.0" rx="11.1" ry="5.6" fill="#000" opacity="0.08"/><line x1="821.3" y1="402.0" x2="821.3" y2="370.9" stroke="#6B5A47" stroke-width="2.4"/><circle cx="821.3" cy="370.9" r="12.4" fill="#406849"/><circle cx="817.6" cy="367.2" r="5.6" fill="#fff" opacity="0.13"/><polygon points="474.4,386.8 439.1,407.1 439.1,383.3 474.4,362.9" fill="#E6D5BD"/><polygon points="399.3,384.2 439.1,407.1 439.1,383.3 399.3,360.4" fill="#D2BFA2"/><polygon points="406.7,378.5 413.8,382.5 413.8,375.4 406.7,371.3" fill="#5B6B7A" opacity="0.55"/><polygon points="422.9,387.8 430.0,391.9 430.0,384.7 422.9,380.7" fill="#5B6B7A" opacity="0.55"/><polygon points="435.5,337.8 478.2,362.4 458.2,359.7 415.5,335.1" fill="#66737A"/><polygon points="415.5,335.1 458.2,359.7 438.2,385.6 395.5,360.9" fill="#7D8A8E"/><polygon points="474.4,362.9 439.1,383.3 456.7,358.9" fill="#E6D5BD"/><ellipse cx="377.7" cy="413.2" rx="13.5" ry="6.8" fill="#000" opacity="0.08"/><line x1="372.7" y1="411.2" x2="372.7" y2="377.5" stroke="#6B5A47" stroke-width="2.4"/><circle cx="372.7" cy="377.5" r="15.0" fill="#5E8A5F"/><circle cx="368.2" cy="372.9" r="6.8" fill="#fff" opacity="0.13"/><ellipse cx="384.6" cy="419.0" rx="10.1" ry="5.1" fill="#000" opacity="0.08"/><line x1="379.6" y1="417.0" x2="379.6" y2="387.0" stroke="#6B5A47" stroke-width="2.4"/><circle cx="379.6" cy="387.0" r="11.3" fill="#406849"/><circle cx="376.3" cy="383.7" r="5.1" fill="#fff" opacity="0.13"/><ellipse cx="551.6" cy="420.2" rx="9.4" ry="4.7" fill="#000" opacity="0.08"/><line x1="546.6" y1="418.2" x2="546.6" y2="389.0" stroke="#6B5A47" stroke-width="2.4"/><circle cx="546.6" cy="389.0" r="10.5" fill="#5E8A5F"/><circle cx="543.4" cy="385.9" r="4.7" fill="#fff" opacity="0.13"/><ellipse cx="443.7" cy="440.7" rx="14.0" ry="7.0" fill="#000" opacity="0.08"/><line x1="438.7" y1="438.7" x2="438.7" y2="404.5" stroke="#6B5A47" stroke-width="2.4"/><circle cx="438.7" cy="404.5" r="15.6" fill="#4F7752"/><circle cx="434.0" cy="399.8" r="7.0" fill="#fff" opacity="0.13"/><polygon points="545.1,427.5 506.8,449.6 506.8,422.4 545.1,400.3" fill="#F1E6D3"/><polygon points="462.6,424.1 506.8,449.6 506.8,422.4 462.6,396.9" fill="#E0D2BA"/><polygon points="470.0,417.0 477.1,421.1 477.1,412.9 470.0,408.8" fill="#5B6B7A" opacity="0.55"/><polygon points="486.2,426.3 493.3,430.4 493.3,422.2 486.2,418.2" fill="#5B6B7A" opacity="0.55"/><polygon points="501.8,372.6 548.9,399.8 527.4,398.0 480.3,370.8" fill="#7F7369"/><polygon points="480.3,370.8 527.4,398.0 505.9,424.7 458.8,397.5" fill="#9A8D82"/><polygon points="545.1,400.3 506.8,422.4 525.9,397.1" fill="#F1E6D3"/><polygon points="782.1,431.8 743.8,453.9 743.8,430.1 782.1,408.0" fill="#F1E6D3"/><polygon points="696.7,426.7 743.8,453.9 743.8,430.1 696.7,402.9" fill="#E0D2BA"/><polygon points="704.1,421.0 711.2,425.0 711.2,417.9 704.1,413.8" fill="#5B6B7A" opacity="0.55"/><polygon points="720.3,430.3 727.3,434.4 727.3,427.2 720.3,423.2" fill="#5B6B7A" opacity="0.55"/><polygon points="735.9,378.6 785.9,407.5 764.4,405.6 714.4,376.7" fill="#66737A"/><polygon points="714.4,376.7 764.4,405.6 743.0,432.3 692.9,403.4" fill="#7D8A8E"/><polygon points="782.1,408.0 743.8,430.1 763.0,404.8" fill="#F1E6D3"/><ellipse cx="441.0" cy="457.2" rx="11.7" ry="5.9" fill="#000" opacity="0.08"/><line x1="436.0" y1="455.2" x2="436.0" y2="423.4" stroke="#6B5A47" stroke-width="2.4"/><circle cx="436.0" cy="423.4" r="13.1" fill="#406849"/><circle cx="432.1" cy="419.5" r="5.9" fill="#fff" opacity="0.13"/><ellipse cx="750.3" cy="465.2" rx="9.5" ry="4.7" fill="#000" opacity="0.08"/><line x1="745.3" y1="463.2" x2="745.3" y2="434.0" stroke="#6B5A47" stroke-width="2.4"/><circle cx="745.3" cy="434.0" r="10.5" fill="#406849"/><circle cx="742.2" cy="430.9" r="4.7" fill="#fff" opacity="0.13"/><polygon points="667.3,498.1 631.9,518.5 631.9,494.7 667.3,474.3" fill="#E9DCC8"/><polygon points="584.8,491.3 631.9,518.5 631.9,494.7 584.8,467.5" fill="#D6C6AD"/><polygon points="592.2,485.6 599.3,489.6 599.3,482.5 592.2,478.4" fill="#5B6B7A" opacity="0.55"/><polygon points="608.4,494.9 615.5,499.0 615.5,491.8 608.4,487.8" fill="#5B6B7A" opacity="0.55"/><polygon points="621.1,444.9 671.1,473.8 651.1,471.1 601.0,442.2" fill="#74747C"/><polygon points="601.0,442.2 651.1,471.1 631.1,496.9 581.0,468.0" fill="#8C8C94"/><polygon points="667.3,474.3 631.9,494.7 649.6,470.2" fill="#E9DCC8"/><ellipse cx="576.2" cy="521.7" rx="10.5" ry="5.3" fill="#000" opacity="0.08"/><line x1="571.2" y1="519.7" x2="571.2" y2="489.3" stroke="#6B5A47" stroke-width="2.4"/><circle cx="571.2" cy="489.3" r="11.7" fill="#5E8A5F"/><circle cx="567.7" cy="485.8" r="5.3" fill="#fff" opacity="0.13"/><ellipse cx="565.1" cy="527.4" rx="10.2" ry="5.1" fill="#000" opacity="0.08"/><line x1="560.1" y1="525.4" x2="560.1" y2="495.3" stroke="#6B5A47" stroke-width="2.4"/><circle cx="560.1" cy="495.3" r="11.4" fill="#5E8A5F"/><circle cx="556.7" cy="491.9" r="5.1" fill="#fff" opacity="0.13"/><line x1="621.6" y1="284.1" x2="621.6" y2="319.8" stroke="#E7A21A" stroke-width="2"/><circle cx="621.6" cy="284.1" r="11" fill="#F5B83D" stroke="#fff" stroke-width="3.5"/></svg></div>
+  </div>
+
+  <section>
+    <h2>Four questions about every home</h2>
+    <p class="sub">The answers usually live in a dozen different places. Groundwork reads them side by side.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6.5-10 4 6 2.5-3.5L21 19z"/></svg></div>
+        <h3>The land</h3>
+        <p>Flood zones, wildfire risk, soil that swells, and how the sun crosses the lot through the year.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div>
+        <h3>The house</h3>
+        <p>Assessor records, past sales, permits, and what the county knows about how it was built.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.5M12 6.5V8M12 16v1.5"/></svg></div>
+        <h3>The cost</h3>
+        <p>Property tax, special districts, insurance, and the full monthly cost of owning it.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></div>
+        <h3>The neighborhood</h3>
+        <p>Schools, the drive to work, places nearby, and how quiet the street is.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it comes together</h2>
+    <p class="sub">No listings scraped and no guesses dressed up as facts. Every figure says where it came from.</p>
+    <div class="steps">
+      <div class="step"><h3>Public sources</h3><p>County assessors, state agencies and federal datasets, read directly and cited.</p></div>
+      <div class="step"><h3>A model of the block</h3><p>A toy-sized 3D scene built from laser-scan elevation data and building outlines.</p></div>
+      <div class="step"><h3>One guided report</h3><p>A step-by-step walk through what matters for this home, in plain words.</p></div>
+    </div>
+  </section>
+
+  <section class="note">
+    <div class="card">
+      <img src="mark.svg" alt="" width="44">
+      <p><strong>A personal project.</strong> Groundwork is something I'm building for my own home search in Colorado.
+        It isn't a product or a service, and there's nothing to sign up for.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Anthony Radke</span>
+    <a href="https://anthonyradke.com">anthonyradke.com</a>
+  </footer>
+</div>
+</body>
+</html>
